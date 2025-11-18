@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GoSnacks Admin</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="img/logo-removebg.png" />
+  <style>
+    .auth-card { max-width: 420px; margin: 3rem auto; padding: 1.5rem; border: 1px solid #eee; border-radius: 12px; background: #fff; }
+    .auth-card h1 { margin-bottom: 0.75rem; }
+    .auth-card .form-row { margin-bottom: 0.75rem; }
+    .orders { max-width: 1100px; margin: 1.5rem auto; padding: 0 1rem; }
+    .orders-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .orders-list { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.95rem; }
+    .orders-list th, .orders-list td { padding: 0.6rem 0.5rem; border-bottom: 1px solid #eee; text-align: left; vertical-align: top; }
+    .status-badge { padding: 0.2rem 0.5rem; border-radius: 999px; font-size: 0.8rem; border: 1px solid #ddd; }
+    .status-new { background: #fff7e6; border-color: #ffd591; }
+    .status-processing { background: #e6f4ff; border-color: #91caff; }
+    .status-completed { background: #f6ffed; border-color: #b7eb8f; }
+    .status-confirmed { background: #edfff3; border-color: #87e8de; }
+    .hidden { display: none !important; }
+    .text-muted { color: #666; }
+    .text-danger { color: #b00020; }
+    .table-scroll { overflow: auto; border: 1px solid #eee; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <div id="wrapwrap">
+    <header>
+      <nav class="navbar nav">
+        <div class="navbar-container">
+          <div class="navbar-brand">
+            <a href="index.html">
+              <img src="img/logo-removebg.png" height="80" alt="gosnacks" title="gosnacks" loading="lazy" />
+            </a>
+          </div>
+          <ul class="navbar-nav-left">
+            <li><a href="index.html">Home</a></li>
+          </ul>
+          <div>
+            <button id="signOutBtn" class="btn btn-dark-outline hidden">Sign out</button>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section id="loginSection" class="auth-card">
+        <h1 class="text-md">Admin Login</h1>
+        <p class="text-sm text-muted">Use your admin email and password to access the dashboard.</p>
+        <form id="loginForm" class="brand-form">
+          <div class="form-row">
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" placeholder="admin@example.com" required />
+          </div>
+          <div class="form-row">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" placeholder="Your password" required />
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-dark-outline">Sign in</button>
+          </div>
+          <p id="loginStatus" class="text-sm" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section id="dashboardSection" class="orders hidden">
+        <div class="orders-header">
+          <h1 class="text-md heading-text">Gosnacks Orders Dashboard</h1>
+          <div>
+            <label for="filterStatus" class="text-sm text-muted">Filter:</label>
+            <select id="filterStatus">
+              <option value="all">All</option>
+              <option value="new">New</option>
+              <option value="processing">Processing</option>
+              <option value="completed">Completed</option>
+              <option value="confirmed">Confirmed</option>
+            </select>
+          </div>
+        </div>
+        <p class="text-sm text-muted">Orders arrive here in real-time from the public order form.</p>
+        <div class="table-scroll">
+          <table class="orders-list" id="ordersTable">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Customer</th>
+                <th>Contact</th>
+                <th>Order</th>
+                <th>Method</th>
+                <th>Address</th>
+                <th>Notes</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTbody"></tbody>
+          </table>
+        </div>
+        <p id="ordersStatus" class="text-sm" aria-live="polite"></p>
+      </section>
+    </main>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+    import { getFirestore, collection, onSnapshot, orderBy, query, doc, updateDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+    import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+    import { firebaseConfig } from './firebase-config.js';
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+
+    const loginSection = document.getElementById('loginSection');
+    const dashboardSection = document.getElementById('dashboardSection');
+    const signOutBtn = document.getElementById('signOutBtn');
+
+    const loginForm = document.getElementById('loginForm');
+    const loginStatus = document.getElementById('loginStatus');
+
+    const ordersTbody = document.getElementById('ordersTbody');
+    const ordersStatus = document.getElementById('ordersStatus');
+    const filterStatus = document.getElementById('filterStatus');
+
+    let unsubscribeOrders = null;
+
+    function show(section) {
+      if (section === 'login') {
+        loginSection.classList.remove('hidden');
+        dashboardSection.classList.add('hidden');
+        signOutBtn.classList.add('hidden');
+      } else {
+        loginSection.classList.add('hidden');
+        dashboardSection.classList.remove('hidden');
+        signOutBtn.classList.remove('hidden');
+      }
+    }
+
+    function statusBadge(status) {
+      const cls = status === 'completed'
+        ? 'status-completed'
+        : status === 'processing'
+        ? 'status-processing'
+        : status === 'confirmed'
+        ? 'status-confirmed'
+        : 'status-new';
+      return `<span class="status-badge ${cls}">${status}</span>`;
+    }
+
+    function formatNaira(n){
+      try { return `₦${(n||0).toLocaleString('en-NG')}`; } catch { return `₦${n}`; }
+    }
+
+    function fmt(ts) {
+      try {
+        if (!ts) return '-';
+        const d = ts.toDate();
+        return d.toLocaleString();
+      } catch { return '-'; }
+    }
+
+    function renderOrders(docs) {
+      ordersTbody.innerHTML = '';
+      if (!docs.length) {
+        ordersTbody.innerHTML = '<tr><td colspan="9" class="text-muted">No orders yet.</td></tr>';
+        return;
+      }
+      for (const snap of docs) {
+        const o = snap.data();
+        const unit = o.unitPrice || 0;
+        const total = o.totalAmount || (unit && o.quantity ? unit * o.quantity : 0);
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${fmt(o.createdAt)}</td>
+          <td><strong>${o.name || '-'}</strong></td>
+          <td>
+            <div>${o.email || '-'}</div>
+            <div>${o.phone || '-'}</div>
+          </td>
+          <td>
+            <div>${o.product || '-'}</div>
+            <div>Qty: ${o.quantity || '-'}</div>
+            <div>Price: ${unit ? formatNaira(unit) : '-'}</div>
+            <div><b>Total: ${total ? formatNaira(total) : '-'}</b></div>
+          </td>
+          <td>${o.method || '-'}</td>
+          <td style="max-width:220px; white-space:pre-wrap;">${o.address || '-'}</td>
+          <td style="max-width:220px; white-space:pre-wrap;">${o.message || '-'}</td>
+          <td>${statusBadge(o.status || 'new')}</td>
+          <td>
+            <select class="statusSelect">
+              <option value="new" ${o.status === 'new' ? 'selected' : ''}>New</option>
+              <option value="processing" ${o.status === 'processing' ? 'selected' : ''}>Processing</option>
+              <option value="completed" ${o.status === 'completed' ? 'selected' : ''}>Completed</option>
+              <option value="confirmed" ${o.status === 'confirmed' ? 'selected' : ''}>Confirmed</option>
+            </select>
+            <button class="btn btn-dark-outline btn-confirm" style="margin-top:6px;">Confirm</button>
+          </td>`;
+        const select = tr.querySelector('.statusSelect');
+        select.addEventListener('change', async (e) => {
+          const newStatus = e.target.value;
+          try {
+            await updateDoc(doc(db, 'orders', snap.id), { status: newStatus, updatedAt: serverTimestamp() });
+          } catch (err) {
+            console.error(err);
+            alert('Failed to update status.');
+            e.target.value = o.status || 'new';
+          }
+        });
+        const confirmBtn = tr.querySelector('.btn-confirm');
+        confirmBtn.addEventListener('click', async () => {
+          if (!o.email) { alert('No customer email provided.'); return; }
+          // Compose email
+          const subject = encodeURIComponent('GoSnacks Order Received');
+          const lines = [
+            `Hello ${o.name || 'Customer'},`,
+            '',
+            'Thank you for your order! We\'ve received your request and will contact you shortly to arrange pickup/delivery.',
+            '',
+            `Product: ${o.product || '-'} `,
+            `Quantity: ${o.quantity || '-'} `,
+            `Unit Price: ${unit ? `₦${unit.toLocaleString('en-NG')}` : '-'}`,
+            `Total: ${total ? `₦${total.toLocaleString('en-NG')}` : '-'}`,
+            '',
+            `Method: ${o.method || '-'}`,
+            `${o.address ? `Address: ${o.address}` : ''}`,
+            `${o.message ? `Notes: ${o.message}` : ''}`,
+            '',
+            '— GoSnacks Team'
+          ].filter(Boolean);
+          const body = encodeURIComponent(lines.join('\n'));
+          const mailto = `mailto:${encodeURIComponent(o.email)}?subject=${subject}&body=${body}`;
+          // Open email client
+          window.location.href = mailto;
+          // Mark as confirmed in Firestore
+          try {
+            await updateDoc(doc(db, 'orders', snap.id), { status: 'confirmed', confirmedAt: serverTimestamp(), updatedAt: serverTimestamp() });
+          } catch (err) {
+            console.error(err);
+          }
+        });
+        ordersTbody.appendChild(tr);
+      }
+    }
+
+    function startOrdersListener() {
+      if (unsubscribeOrders) unsubscribeOrders();
+      const q = query(collection(db, 'orders'), orderBy('createdAt', 'desc'));
+      unsubscribeOrders = onSnapshot(q, (snapshot) => {
+        const statusFilter = filterStatus.value;
+        const docs = snapshot.docs.filter(d => statusFilter === 'all' ? true : (d.data().status || 'new') === statusFilter);
+        renderOrders(docs);
+      }, (err) => {
+        console.error(err);
+        ordersStatus.textContent = 'Failed to load orders.';
+        ordersStatus.classList.add('text-danger');
+      });
+    }
+
+    filterStatus.addEventListener('change', () => startOrdersListener());
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      loginStatus.textContent = 'Signing in...';
+      loginStatus.classList.remove('text-danger');
+      try {
+        await signInWithEmailAndPassword(auth, loginEmail.value.trim(), loginPassword.value);
+        loginStatus.textContent = '';
+      } catch (err) {
+        console.error(err);
+        loginStatus.textContent = 'Invalid credentials or sign-in error.';
+        loginStatus.classList.add('text-danger');
+      }
+    });
+
+    signOutBtn.addEventListener('click', async () => {
+      try { await signOut(auth); } catch (e) { console.error(e); }
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        show('dashboard');
+        startOrdersListener();
+      } else {
+        show('login');
+        if (unsubscribeOrders) { unsubscribeOrders(); unsubscribeOrders = null; }
+        ordersTbody.innerHTML = '';
+      }
+    });
+  </script>
+</body>
+</html>

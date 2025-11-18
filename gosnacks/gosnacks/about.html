@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en-US" data-oe-company-name="gosnacks">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About Us - Gosnacks</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="img/logo-removebg.png" />
+</head>
+<body>
+  <div id="wrapwrap" class="homepage">
+    <header>
+      <nav class="navbar nav">
+        <div class="navbar-container">
+          <div class="navbar-brand">
+            <a href="index.html">
+              <img src="img/logo-removebg.png" height="80" alt="gosnacks" title="gosnacks" loading="lazy" />
+            </a>
+          </div>
+          <ul class="navbar-nav-left">
+            <li><a href="index.html">Home</a></li>
+            <li>
+              <a href="">Our Company</a>
+              <ul>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="gosnacks.html">GoSnacks</a></li>
+              </ul>
+            </li>
+            <li><a href="about.html">Brands</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="howtobuy.html">How to Buy</a></li>
+          </ul>
+          <button type="button" class="hamburger" id="menu-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="menu">
+            <svg class="icon-menu" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <svg class="icon-close" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M6 6l12 12M18 6l-12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </nav>
+      <div class="mobile-menu hidden" id="menu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li>
+            <a href="">Our Company</a>
+            <ul>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="gosnacks.html">GoSnacks</a></li>
+            </ul>
+          </li>
+          <li><a href="about.html">Brands</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="howtobuy.html">How to Buy</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <main>
+      <section class="box-a bg-orange-dark text-center py-md">
+        <div class="box-inner">
+          <h1 class="text-xl heading-text">About Gosnacks</h1>
+          <p class="text-md">We craft tasty, affordable snacks you can enjoy anytime, anywhere.</p>
+        </div>
+      </section>
+
+      <section class="box-e grid-col-2 py-md">
+        <img src="img/logo-removebg.png" alt="Gosnacks products" loading="lazy" />
+        <div class="box-text">
+          <h2 class="text-md">Our Mission</h2>
+          <p class="text-sm">To make delicious, quality snack foods available to everyone—at fair prices and with consistent, great taste. We focus on customer happiness, operational excellence, and continuous improvement.</p>
+          <h2 class="text-md">What We Value</h2>
+          <p class="text-sm">We value authenticity, care for our community, and building products we are proud to share with our families. With Gosnacks, every bite should feel like a treat you can trust.</p>
+        </div>
+      </section>
+    </main>
+
+    <div class="divider"></div>
+    <footer>
+      <nav class="footer-inner">
+        <section class="footer-item">
+          <img src="img/logo-removebg.png" alt="gosnacks" height="150" loading="lazy" />
+        </section>
+        <section class="footer-item">
+          <h3 class="text-sm txt-orange-dark"><b>Explore</b></h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="#">Sustainability</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </section>
+        <section class="footer-item bot-pad">
+          <h3 class="text-sm txt-orange-dark"><b>Delivery Route</b></h3>
+              <p>Lagos.<br/> Ogun State.</p>
+      </section>
+        <section class="footer-item">
+          <h3 class="text-sm txt-orange-dark"><b>Follow</b></h3>
+          <ul>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">TikTok</a></li>
+            <li><a href="#">Facebook</a></li>
+          </ul>
+        </section>
+        <section class="footer-item">
+          <h3 class="text-sm txt-orange-dark"><b>Legal</b></h3>
+          <ul>
+            <li><a href="#">Terms</a></li>
+            <li><a href="#">Privacy</a></li>
+          </ul>
+        </section>
+        <section class="footer-item">
+          <a href="gosnacks.html" class="footer-button">Next: GoSnacks</a>
+        </section>
+        <section class="footer-item">
+          <h3 class="text-sm txt-orange-dark"><b>Lagos State</b></h3>
+          <a href="#"><p>45, Osolo Way<br/> Ajao Estate, Lagos</p></a>
+        </section>
+      </nav>
+    </footer>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var menuBtn = document.getElementById('menu-btn');
+      var menu = document.getElementById('menu');
+      if (menuBtn && menu) {
+        function closeMenu(){ if (!menu.classList.contains('hidden')) { menu.classList.add('hidden'); menuBtn.setAttribute('aria-expanded','false'); } }
+        function toggle(){ var isHidden = menu.classList.toggle('hidden'); menuBtn.setAttribute('aria-expanded', String(!isHidden)); }
+        menuBtn.addEventListener('click', toggle);
+        menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeMenu); });
+        document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeMenu(); });
+      }
+    });
+  </script>
+</body>
+</html>

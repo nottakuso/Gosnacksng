@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en-US" data-oe-company-name="gosnacks">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Us - Gosnacks</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="img/logo-removebg.png" />
+</head>
+<body>
+  <div id="wrapwrap" class="homepage">
+    <header>
+      <nav class="navbar nav">
+        <div class="navbar-container">
+          <div class="navbar-brand">
+            <a href="index.html">
+              <img src="img/logo-removebg.png" height="80" alt="gosnacks" title="gosnacks" loading="lazy" />
+            </a>
+          </div>
+          <ul class="navbar-nav-left">
+            <li><a href="index.html">Home</a></li>
+            <li>
+              <a href="">Our Company</a>
+              <ul>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="gosnacks.html">GoSnacks</a></li>
+              </ul>
+            </li>
+            <li><a href="about.html">Brands</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="howtobuy.html">How to Buy</a></li>
+          </ul>
+          <button type="button" class="hamburger" id="menu-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="menu">
+            <svg class="icon-menu" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <svg class="icon-close" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M6 6l12 12M18 6l-12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </nav>
+      <div class="mobile-menu hidden" id="menu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li>
+            <a href="">Our Company</a>
+            <ul>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="gosnacks.html">GoSnacks</a></li>
+            </ul>
+          </li>
+          <li><a href="about.html">Brands</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="howtobuy.html">How to Buy</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <main>
+      <section class="box-a bg-orange-dark text-center py-md">
+        <div class="box-inner">
+          <h1 class="text-xl heading-text">Contact Us</h1>
+          <p class="text-md">We’d love to hear from you. Send us a message and we’ll get back shortly.</p>
+        </div>
+      </section>
+
+      <section id="contact-section" class="box-e py-md">
+        <div class="box-text">
+          <h2 class="text-md">Send a message</h2>
+          <form id="contact-form" class="brand-form">
+            <div class="form-row">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" placeholder="Your name" required />
+            </div>
+            <div class="form-row">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required />
+            </div>
+            <div class="form-row">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" placeholder="How can we help?" required />
+            </div>
+            <div class="form-row">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Type your message..." required></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-dark-outline">Send</button>
+            </div>
+            <p id="form-status" class="text-sm" aria-live="polite"></p>
+          </form>
+
+          <h2 class="text-md" style="margin-top:1.25rem;">Other ways to reach us</h2>
+          <p class="text-sm">Email: <b>hello@gosnacks.com</b></p>
+          <p class="text-sm">Instagram: <a href="#">@gosnacks</a></p>
+        </div>
+      </section>
+    </main>
+
+    <div class="divider"></div>
+    <footer>
+      <nav class="footer-inner">
+        <section class="footer-item">
+          <img src="img/logo-removebg.png" alt="gosnacks" height="150" loading="lazy" />
+        </section>
+        <section class="footer-item">
+          <h3 class="text-sm txt-orange-dark"><b>Explore</b></h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="howtobuy.html">How to Buy</a></li>
+          </ul>
+        </section>
+        <section class="footer-item bot-pad">
+          <h3 class="text-sm txt-orange-dark"><b>Delivery Route</b></h3>
+              <p>Lagos.<br/> Ogun State.</p>
+      </section>
+        <section class="footer-item">
+          <h3 class="text-sm txt-orange-dark"><b>Follow</b></h3>
+          <ul>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">TikTok</a></li>
+            <li><a href="#">Facebook</a></li>
+          </ul>
+        </section>
+        <section class="footer-item">
+          <h3 class="text-sm txt-orange-dark"><b>Legal</b></h3>
+          <ul>
+            <li><a href="#">Terms</a></li>
+            <li><a href="#">Privacy</a></li>
+          </ul>
+        </section>
+        <section class="footer-item">
+          <a href="gosnacks.html" class="footer-button">Next: GoSnacks</a>
+        </section>
+        <section class="footer-item">
+          <h3 class="text-sm txt-orange-dark"><b>Lagos State</b></h3>
+          <a href="#"><p>45, Osolo Way<br/> Ajao Estate, Lagos</p></a>
+        </section>
+      </nav>
+    </footer>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var menuBtn = document.getElementById('menu-btn');
+      var menu = document.getElementById('menu');
+      if (menuBtn && menu) {
+        function closeMenu(){ if (!menu.classList.contains('hidden')) { menu.classList.add('hidden'); menuBtn.setAttribute('aria-expanded','false'); } }
+        function toggle(){ var isHidden = menu.classList.toggle('hidden'); menuBtn.setAttribute('aria-expanded', String(!isHidden)); }
+        menuBtn.addEventListener('click', toggle);
+        menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeMenu); });
+        document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeMenu(); });
+      }
+
+      var form = document.getElementById('contact-form');
+      var status = document.getElementById('form-status');
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        var data = {
+          name: document.getElementById('name').value.trim(),
+          email: document.getElementById('email').value.trim(),
+          subject: document.getElementById('subject').value.trim(),
+          message: document.getElementById('message').value.trim(),
+        };
+        var body = `Contact Request%0D%0A` +
+          `Name: ${data.name}%0D%0A` +
+          `Email: ${data.email}%0D%0A` +
+          `Subject: ${encodeURIComponent(data.subject)}%0D%0A` +
+          `Message: ${encodeURIComponent(data.message)}%0D%0A`;
+        var mailto = `mailto:hello@gosnacks.com?subject=${encodeURIComponent('Website Contact')}&body=${body}`;
+        status.textContent = 'Opening your email app...';
+        window.location.href = mailto;
+        setTimeout(function(){ status.textContent = 'If your email did not open, please email hello@gosnacks.com directly.'; }, 1000);
+      });
+    });
+  </script>
+</body>
+</html>

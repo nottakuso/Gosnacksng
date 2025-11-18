@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en-US" data-oe-company-name="gosnacks">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GoSnacks - Order Peanut Burger</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="img/logo-removebg.png" />
+</head>
+<body>
+  <div id="wrapwrap" class="homepage">
+    <header>
+      <nav class="navbar nav">
+        <div class="navbar-container">
+          <div class="navbar-brand">
+            <a href="index.html">
+              <img src="img/logo-removebg.png" height="80" alt="gosnacks" title="gosnacks" loading="lazy" />
+            </a>
+          </div>
+          <ul class="navbar-nav-left">
+            <li><a href="index.html">Home</a></li>
+            <li>
+              <a href="">Our Company</a>
+              <ul>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="gosnacks.html">GoSnacks</a></li>
+              </ul>
+            </li>
+            <li><a href="about.html">Brands</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="howtobuy.html">How to Buy</a></li>
+          </ul>
+          <button type="button" class="hamburger" id="menu-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="menu">
+            <svg class="icon-menu" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <svg class="icon-close" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M6 6l12 12M18 6l-12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </nav>
+      <div class="mobile-menu hidden" id="menu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li>
+            <a href="">Our Company</a>
+            <ul>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="gosnacks.html">GoSnacks</a></li>
+            </ul>
+          </li>
+          <li><a href="about.html">Brands</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="howtobuy.html">How to Buy</a></li>
+
+        </ul>
+      </div>
+    </header>
+
+    <main>
+      <section class="box-a bg-orange-dark text-center py-md">
+        <div class="box-inner">
+          <h1 class="text-xl heading-text">Order Classic Peanut Burger</h1>
+          <p class="text-md">Tasty, crunchy, and affordable. Place a quick request and we'll get back to you.</p>
+        </div>
+      </section>
+
+      <section class="box-e grid-col-2 py-md">
+        <img id="product-image" src="img/mediumjar.jpg" alt="Classic Peanut Burger" loading="lazy" />
+        <div class="box-text">
+          <h2 class="text-md">Request an Order</h2>
+          <form id="order-form" class="brand-form">
+            <div class="form-row">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" placeholder="Your name" required />
+            </div>
+            <div class="form-row">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required />
+            </div>
+            <div class="form-row">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone" placeholder="0800 000 0000" required />
+            </div>
+            <div class="form-row">
+              <label for="size">Size</label>
+              <select id="size" name="size">
+                <option value="small">Small Pack (₦50 per piece) - ₦3900</option>
+                 <option value="smaller">Small Pack (₦100 per piece) - ₦7800</option>
+                <option value="medium">Medium Jar (₦2,200 per Jar) - ₦26,400</option>
+                <option value="large">Large Jar (₦6,000 per Jar) - ₦36,000</option>
+                <option value="family">Family Jar (5Ltr) - ₦15,000</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="quantity">Quantity (packs)</label>
+              <input type="number" id="quantity" name="quantity" min="1" step="1" value="1" required />
+            </div>
+            <div class="form-row">
+              <p class="text-sm">Price per pack: ₦<span id="unit-price">2,200</span></p>
+              <p class="text-sm"><b>Total: ₦<span id="total-price">2,200</span></b></p>
+            </div>
+            <div class="form-row">
+              <label for="method">Delivery Method</label>
+              <select id="method" name="method">
+                <option value="pickup">Pickup</option>
+                <option value="delivery">Delivery</option>
+              </select>
+            </div>
+            <div class="form-row" id="address-row" style="display:none;">
+              <label for="address">Delivery Address</label>
+              <textarea id="address" name="address" rows="3" placeholder="Street, city, state"></textarea>
+            </div>
+            <div class="form-row">
+              <label for="message">Notes (optional)</label>
+              <textarea id="message" name="message" rows="3" placeholder="Any special request?"></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-dark-outline">Send Request</button>
+            </div>
+            <p id="form-status" class="text-sm" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <div class="divider"></div>
+    <footer>
+      <nav class="footer-inner">
+        <section class="footer-item">
+          <img src="img/logo-removebg.png" alt="gosnacks" height="150" loading="lazy" />
+        </section>
+        <section class="footer-item">
+          <h3 class="text-sm txt-orange-dark"><b>Explore</b></h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="#">Sustainability</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </section>
+        <section class="footer-item bot-pad">
+          <h3 class="text-sm txt-orange-dark"><b>Delivery Route</b></h3>
+              <p>Lagos.<br/> Ogun State.</p>
+      </section>
+        <section class="footer-item">
+          <h3 class="text-sm txt-orange-dark"><b>Follow</b></h3>
+          <ul>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">TikTok</a></li>
+            <li><a href="#">Facebook</a></li>
+          </ul>
+        </section>
+        <section class="footer-item">
+          <h3 class="text-sm txt-orange-dark"><b>Legal</b></h3>
+          <ul>
+            <li><a href="#">Terms</a></li>
+            <li><a href="#">Privacy</a></li>
+          </ul>
+        </section>
+        <section class="footer-item">
+          <a href="about.html" class="footer-button">Next: About</a>
+        </section>
+        <section class="footer-item">
+          <h3 class="text-sm txt-orange-dark"><b>Lagos State</b></h3>
+          <a href="#"><p>45, Osolo Way<br/> Ajao Estate, Lagos</p></a>
+        </section>
+      </nav>
+    </footer>
+  </div>
+
+  <!-- Thank You Modal -->
+  <div id="thankYouModal" class="modal hidden">
+    <div class="modal-content">
+      <h2>Thank You for Your Order! 🎉</h2>
+      <p>We've received your order and will contact you shortly to confirm the details.</p>
+      <p>Redirecting you back to the homepage...</p>
+    </div>
+  </div>
+
+  <style>
+    .modal {
+      display: flex;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s, visibility 0.3s;
+    }
+    .modal.show {
+      opacity: 1;
+      visibility: visible;
+    }
+    .modal-content {
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      max-width: 90%;
+      width: 400px;
+      text-align: center;
+    }
+    .modal h2 {
+      color: #e65100;
+      margin-bottom: 1rem;
+    }
+    .modal p {
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+  </style>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+    import { getFirestore, collection, addDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+    import { firebaseConfig } from './firebase-config.js';
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    // Per-size configuration (prices in NGN)
+    const SIZE_MAP = {
+      small:  { label: 'Small Pack (340g)',  price: 3900, image: 'img/gosnacksproducts-removebg-preview.png' },
+      smaller:  { label: 'Small Pack (340g)',  price: 7800, image: 'img/gosnacksproducts-removebg-preview.png' },
+      medium: { label: 'Medium Jar (500g)', price: 26400, image: 'img/mediumjar.jpg' },
+      large:  { label: 'Large Jar (1kg)',   price: 36000, image: 'img/largejar.jpg' },
+      family: { label: 'Family Pack (5kg)', price: 15000, image: 'img/familyjar.jpg' }
+    };
+
+    document.addEventListener('DOMContentLoaded', function () {
+      var menuBtn = document.getElementById('menu-btn');
+      var menu = document.getElementById('menu');
+      if (menuBtn && menu) {
+        function closeMenu(){ if (!menu.classList.contains('hidden')) { menu.classList.add('hidden'); menuBtn.setAttribute('aria-expanded','false'); } }
+        function toggle(){ var isHidden = menu.classList.toggle('hidden'); menuBtn.setAttribute('aria-expanded', String(!isHidden)); }
+        menuBtn.addEventListener('click', toggle);
+        menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeMenu); });
+        document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeMenu(); });
+      }
+
+      var method = document.getElementById('method');
+      var addressRow = document.getElementById('address-row');
+      function updateAddress(){ addressRow.style.display = method.value === 'delivery' ? '' : 'none'; }
+      method.addEventListener('change', updateAddress);
+      updateAddress();
+
+      var form = document.getElementById('order-form');
+      var status = document.getElementById('form-status');
+      var qtyInput = document.getElementById('quantity');
+      var totalEl = document.getElementById('total-price');
+      var unitEl = document.getElementById('unit-price');
+      var sizeSelect = document.getElementById('size');
+      var productImage = document.getElementById('product-image');
+
+      function formatNaira(n){
+        try { return n.toLocaleString('en-NG'); } catch { return String(n); }
+      }
+      function currentUnitPrice(){
+        var s = sizeSelect.value;
+        return (SIZE_MAP[s] && SIZE_MAP[s].price) || 2200;
+      }
+      function updateTotal(){
+        var q = Number(qtyInput.value || 1);
+        if (q < 1) q = 1;
+        totalEl.textContent = formatNaira(q * currentUnitPrice());
+      }
+      function updateSize(){
+        var s = sizeSelect.value;
+        var cfg = SIZE_MAP[s] || SIZE_MAP.small;
+        unitEl.textContent = formatNaira(cfg.price);
+        if (productImage && cfg.image) { productImage.src = cfg.image; productImage.alt = cfg.label; }
+        updateTotal();
+      }
+      qtyInput.addEventListener('input', updateTotal);
+      sizeSelect.addEventListener('change', updateSize);
+      updateSize();
+      form.addEventListener('submit', async function(e){
+        e.preventDefault();
+        status.textContent = 'Submitting your order...';
+        status.style.color = '';
+
+        const data = {
+          name: document.getElementById('name').value.trim(),
+          email: document.getElementById('email').value.trim(),
+          phone: document.getElementById('phone').value.trim(),
+          quantity: Number(document.getElementById('quantity').value),
+          size: document.getElementById('size').value,
+          method: document.getElementById('method').value,
+          address: document.getElementById('address').value.trim(),
+          message: document.getElementById('message').value.trim(),
+          product: 'Classic Peanut Burger',
+          unitPrice: currentUnitPrice(),
+          totalAmount: currentUnitPrice() * Number(document.getElementById('quantity').value || 1),
+          status: 'new',
+          createdAt: serverTimestamp(),
+        };
+
+        try {
+          await addDoc(collection(db, 'orders'), data);
+          form.reset();
+          updateAddress();
+          updateSize();
+          
+          // Show thank you modal
+          const modal = document.getElementById('thankYouModal');
+          modal.classList.add('show');
+          
+          // Redirect to home after 5 seconds
+          setTimeout(() => {
+            window.location.href = 'index.html';
+          }, 5000);
+        } catch (err) {
+          console.error(err);
+          status.textContent = 'Sorry, there was a problem submitting your order. Please try again later.';
+          status.style.color = 'red';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
